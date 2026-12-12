@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Tutty Extensiones</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com"crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap">
+</head>
+
+<body>
+    <header class="barra-superior">
+    <div class="logo">
+            <img src="imagenes/Logo.jpg" alt="Logo de Tutty Extensiones">
+            <h1>Tutty Extensiones</h1>
+    </div>
+    <a href="https://www.instagram.com/tuttyextensiones?avpt=MTd0Z25sdmh4bnEwZQ=="
+        target="_blank"
+        class="instagram-link">
+
+        <img src="imagenes/instagramlogo.png" alt="instagram">
+        <span>@tuttyextensiones</span>
+    </a>
+    <nav class="menu">
+        <a href="index.html">Inicio</a>
+
+        <div class="desplegable">
+            <button class="boton-menu">Tipos de Extensiones</button>
+
+            <div class="contenido-desplegable">
+                <a href="extensiones.html#micro-rings">Micro Rings</a>
+                <a href="extensiones.html#tape">Tape</a>
+                <a href="extensiones.html#clipin">Clip-In</a>
+                <a href="extensiones.html#keratina">Keratina</a>
+            </div>
+        </div>
+
+        <div class="desplegable">
+            <button class="boton-menu">Servicios</button>
+
+            <div class="contenido-desplegable">
+                <a href="servicios.html#instalacion">Instalacion</a>
+                <a href="servicios.html#mantenimiento">Mantenimiento</a>
+                <a href="servicios.html#retiro">Retiro</a>
+                <a href="servicios.html#encapsulado">Encapsulado</a>
+                <a href="servicios.html#cortes">Cortes</a>
+                <a href="servicios.html#lavado y secado">Lavado y secado</a>
+            </div>
+        </div>
+
+        <div class="desplegable">
+            <button class="boton-menu">Resultados</button>
+            <div class="contenido-desplegable">
+                <a href="trabajos.html">imagenes</a>
+            </div>
+        </div>
+
+
+    </nav>
+    </header>
+    <section class="hero">
+        <div class="hero-texto">
+            <h2 id="hero-titulo">Extensiones de Calidad Premium</h2>
+            <p id="hero-texto">Transforma tu look con extensiones de alta calidad.</p>
+            <a href="extensiones.html" class="boton" id="hero-boton">Ver</a>
+        </div>
+
+        <div class="hero-imagen">
+            <img id="slider" src="imagenes/portada_slide1.jpeg" alt="Extensiones">
+        </div>
+
+    </section>
+
+    <section class="informacion">
+        <div class="card agenda-principal">
+            <img src="imagenes/WhatsApp.logo.webp" alt="Agenda tu cita" class="cita-img">
+            <a href="https://wa.me/14077150856" class="boton">Reserva tu Cita</a>
+        </div>
+
+        <div class="card ubicacion-principal">
+            <img src="imagenes/Mapa.jpeg" alt="Ubicación" class="mapa-img">
+            <a href="https://maps.apple.com/place?address=742%20Wyman%20Ct,%20Orlando,%20FL%20%2032809,%20Estados%20Unidos&coordinate=28.453798,-81.387257&name=742%20Wyman%20Ct&map=h" class="boton">Ver ubicación</a>
+        </div>
+
+    </section>
+
+
+    <script>
+
+    const slides = [
+
+    {
+        imagen: "imagenes/portada_slide1.jpeg", 
+        titulo: "Extensiones de Calidad Premium",
+        texto: "Transforma tu look con extensiones de alta calidad.",
+        link: "extensiones.html"
+    },
+
+    {
+        imagen: "imagenes/portada_slide2.jpeg",
+        titulo: "Reserva tu cita",
+        texto: "Lista para un cambio? reserve su proxima cita",
+        link: "https://wa.me/14077150856"
+    },
+
+    ];
+
+    let indice = 0;
+
+    function cambiarSlide(){
+
+        const img = document.getElementById("slider");
+        const titulo = document.getElementById("hero-titulo")
+        const texto = document.getElementById("hero-texto");
+        const boton = document.getElementById("hero-boton");
+
+        img.style.opacity = "0";
+
+        titulo.style.opacity = "0";
+        titulo.style.transform = "translateY(20px)";
+
+        texto.style.opacity = "0";
+        texto.style.transform = "translateY(20px)";
+
+        boton.style.opacity = "0";
+        boton.style.transform = "translateY(20px)";
+
+        setTimeout(() => {
+
+            indice++
+
+            if(indice >= slides.length){
+
+                indice = 0;
+
+            }
+
+            img.src = slides[indice].imagen;
+
+            titulo.textContent = slides[indice].titulo;
+
+            texto.textContent = slides[indice].texto;
+
+            boton.href = slides[indice].link;
+
+            img.style.opacity = "1";
+            img.style.transform = "scale(1)";
+
+            titulo.style.opacity = "1";
+            titulo.style.transform = "translateY(0)";
+
+            texto.style.opacity = "1";
+            texto.style.transform = "translateY(0)"
+
+            boton.style.opacity = "1";
+            boton.style.transform = "translateY(0)";
+
+        
+        }, 800);
+
+        img.style.transform = "scale(1.05)";
+    }
+
+        setInterval(cambiarSlide, 5000);
+    </script>
+</body>
+</html>
