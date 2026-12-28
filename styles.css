@@ -552,7 +552,7 @@ body{
 }
 
 .etiqueta-precio:hover{
-    background-color: 388e3c;
+    background-color: #388e3c;
     transform: scale(1.05);
 }
 
@@ -771,3 +771,147 @@ body{
     transform: scale(1.1);
 }
 
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .barra-superior {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .logo h1 {
+    font-size: 22px;
+  }
+
+  .instagram-link {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .menu {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .menu a,
+  .boton-menu {
+    font-size: 18px;
+  }
+
+  .contenido-desplegable {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    margin-top: 6px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px 16px;
+    margin-top: 0;
+  }
+
+  .hero-texto,
+  .hero-imagen {
+    width: 100%;
+    height: auto;
+    padding-left: 0;
+    box-sizing: border-box;
+  }
+
+  .hero-texto h2 {
+    font-size: 30px;
+  }
+
+  .hero-imagen img {
+    height: 240px;
+    border-radius: 14px;
+  }
+
+  .informacion {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 360px;
+    box-sizing: border-box;
+  }
+
+  #micro-rings,
+  #tape,
+  #clipin,
+  #keratina,
+  #instalacion,
+  #mantenimiento,
+  #retiro,
+  #encapsulado,
+  #cortes,
+  #lavadoandsecado {
+    flex-direction: column;
+    margin: 20px 16px;
+    padding: 24px 18px;
+  }
+
+  .info-micro,
+  .info-tape,
+  .info-clipin,
+  .info-keratina,
+  .info-instalacion,
+  .info-mantenimiento,
+  .info-retiro,
+  .info-encapsulado,
+  .info-cortes,
+  .info-lavadoysecado {
+    width: 100%;
+  }
+
+  .info-micro h2,
+  .info-tape h2,
+  .info-clipin h2,
+  .info-keratina h2,
+  .info-instalacion h2,
+  .info-mantenimiento h2,
+  .info-retiro h2,
+  .info-encapsulado h2,
+  .info-cortes h2,
+  .info-lavadoysecado h2 {
+    font-size: 36px;
+  }
+
+  .info-micro p,
+  .info-tape p,
+  .info-clipin p,
+  .info-keratina p,
+  .info-instalacion p,
+  .info-mantenimiento p,
+  .info-retiro p,
+  .info-encapsulado p,
+  .info-cortes p,
+  .info-lavadoysecado p {
+    font-size: 19px;
+  }
+
+  #micro-rings img,
+  #tape img,
+  #clipin img,
+  #keratina img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin-left: auto;
+  }
+}
