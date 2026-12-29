@@ -788,6 +788,7 @@ body{
   }
 
   .barra-superior {
+    position: relative;
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -810,42 +811,89 @@ body{
   }
 
   .instagram-link {
-    flex: 0 0  auto;
+    flex: 0 0 auto;
     margin: 0;
-    gap: 0;
+    gap: 4px;
   }
 
   .menu-toggle {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     flex: 0 0 auto;
-    width: 40px;
+    width: auto;
     height: 40px;
-    font-size: 24px;
+    padding: 4px 8px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     line-height: 1;
     color: #222222;
     background: transparent;
     border: none;
   }
 
+  .menu-toggle span[aria-hidden="true"] {
+    font-size: 22px;
+  }
+
+  /* Oculto por defecto en móvil */
   .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     width: 100%;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 10px 16px;
+    box-sizing: border-box;
+    background: #ffffff;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 12px 20px 20px;
+    gap: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+  }
+
+  /* Visible al tocar ☰ MENÚ */
+  .menu.abierto {
+    display: flex;
+  }
+
+  .desplegable {
+    width: 100%;
+    text-align: right;
   }
 
   .menu a,
   .boton-menu {
-    font-size: 18px;
+    font-size: 20px;
+    width: 100%;
+    text-align: right;
   }
 
   .contenido-desplegable {
+    display: none;
     position: static;
     width: 100%;
     box-shadow: none;
     margin-top: 6px;
+    background: #fbdbe6;
+  }
+
+  .desplegable.activo .contenido-desplegable {
+    display: block;
+  }
+
+  /* Evita que el hover de escritorio deje el submenú pegado al tocar */
+  .desplegable:hover .contenido-desplegable {
+    display: none;
+  }
+
+  .desplegable.activo:hover .contenido-desplegable {
+    display: block;
   }
 
   .hero {
