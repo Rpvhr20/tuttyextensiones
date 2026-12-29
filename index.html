@@ -11,24 +11,26 @@
 </head>
 
 <body>
+    
     <header class="barra-superior">
-    <div class="logo">
+    <div class="fila-superior">
+        <div class="logo">
             <img src="imagenes/Logo.jpg" alt="Logo de Tutty Extensiones">
             <h1>Tutty Extensiones</h1>
+        </div>
+        <a href="https://www.instagram.com/tuttyextensiones?avpt=MTd0Z25sdmh4bnEwZQ=="
+            target="_blank"
+            class="instagram-link">
+            <img src="imagenes/instagramlogo.png" alt="instagram">
+            <span>@tuttyextensiones</span>
+        </a>
     </div>
-    <a href="https://www.instagram.com/tuttyextensiones?avpt=MTd0Z25sdmh4bnEwZQ=="
-        target="_blank"
-        class="instagram-link">
 
-        <img src="imagenes/instagramlogo.png" alt="instagram">
-        <span>@tuttyextensiones</span>
-    </a>
-    <nav class="menu">
+    <nav class="menu" aria-label="Navegación principal">
         <a href="index.html">Inicio</a>
 
         <div class="desplegable">
-            <button class="boton-menu">Tipos de Extensiones</button>
-
+            <button type="button" class="boton-menu">Tipos</button>
             <div class="contenido-desplegable">
                 <a href="extensiones.html#micro-rings">Micro Rings</a>
                 <a href="extensiones.html#tape">Tape</a>
@@ -38,8 +40,7 @@
         </div>
 
         <div class="desplegable">
-            <button class="boton-menu">Servicios</button>
-
+            <button type="button" class="boton-menu">Servicios</button>
             <div class="contenido-desplegable">
                 <a href="servicios.html#instalacion">Instalacion</a>
                 <a href="servicios.html#mantenimiento">Mantenimiento</a>
@@ -51,15 +52,14 @@
         </div>
 
         <div class="desplegable">
-            <button class="boton-menu">Resultados</button>
+            <button type="button" class="boton-menu">Resultados</button>
             <div class="contenido-desplegable">
                 <a href="trabajos.html">imagenes</a>
             </div>
         </div>
-
-
     </nav>
     </header>
+
     <section class="hero">
         <div class="hero-texto">
             <h2 id="hero-titulo">Extensiones de Calidad Premium</h2>
@@ -164,6 +164,41 @@
     }
 
         setInterval(cambiarSlide, 5000);
+
+        const menuToggle = document.querySelector(".menu-toggle");
+    const menuPrincipal = document.getElementById("menu-principal");
+
+    if (menuToggle && menuPrincipal) {
+        menuToggle.addEventListener("click", () => {
+            const abierto = menuPrincipal.classList.toggle("abierto");
+            menuToggle.setAttribute("aria-expanded", String(abierto));
+        });
+    }
+
+    document.querySelectorAll(".boton-menu").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+        if (window.innerWidth <= 768) {
+            e.stopPropagation();
+            const padre = btn.parentElement;
+            const estabaActivo = padre.classList.contains("activo");
+
+            document.querySelectorAll(".desplegable.activo").forEach((d) => {
+                d.classList.remove("activo");
+            });
+
+            if (!estabaActivo) {
+                padre.classList.add("activo");
+            }
+        }
+    });
+});
+
+document.addEventListener("click", () => {
+    document.querySelectorAll(".desplegable.activo").forEach((d) => {
+        d.classList.remove("activo");
+    });
+});
+
     </script>
 </body>
 </html>
