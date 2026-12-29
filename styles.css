@@ -779,118 +779,98 @@ body{
     cursor: pointer;
     padding: 4px 8px;
 }
+.fila-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 16px;
+}
+
 @media (max-width: 768px) {
-  html, body {
-    overflow-x: hidden;
-    max-width: 100%;
-  }
+    html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
 
-  .barra-superior {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;              /* Permite que el botón baje a la segunda fila */
-    align-items: center;
-    justify-content: center;      /* Centra logo e Instagram arriba */
-    gap: 8px 12px;
-    padding: 10px 14px;
-  }
+    .barra-superior {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 10px 14px;
+    }
 
-  .logo {
-    flex: 0 1 auto;
-    min-width: 0;
-  }
+    .fila-superior {
+        gap: 8px;
+    }
 
-  .logo h1 {
-    font-size: 20px;
-    line-height: 1.05;
-    white-space: nowrap;
-  }
+    .logo {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
 
-  .instagram-link {
-    flex: 0 0 auto;
-    margin: 0;
-    gap: 4px;
-    font-size: 16px;
-  }
+    .logo h1 {
+        font-size: 20px;
+        line-height: 1.05;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 
-  /* Segunda fila: botón ☰ MENÚ centrado */
-  .menu-toggle {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;                  /* Fuerza a que baje a su propia fila */
-    padding: 8px 0 4px;
-    border-top: 1px solid #f2e4ea;
-    margin-top: 4px;
-    font-family: "Cormorant Garamond", serif;
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: #222222;
-    background: transparent;
-    border-left: none;
-    border-right: none;
-    border-bottom: none;
-  }
+    .instagram-link {
+        flex: 0 0 auto;
+        margin: 0;
+        gap: 4px;
+        font-size: 15px;
+    }
 
-  .menu-toggle span[aria-hidden="true"] {
-    font-size: 20px;
-    line-height: 1;
-  }
+    /* Segunda fila: una sola fila horizontal debajo */
+    .menu {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid #f2e4ea;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
 
-  /* El menú desplegable baja centrado */
-  .menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    width: 100%;
-    box-sizing: border-box;
-    background: #ffffff;
-    flex-direction: column;
-    align-items: center;
-    padding: 12px 20px 20px;
-    gap: 12px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    z-index: 1000;
-  }
+    .menu a,
+    .boton-menu {
+        font-size: 16px;
+        white-space: nowrap;
+        padding: 4px 2px;
+    }
 
-  .menu.abierto {
-    display: flex;
-  }
+    .desplegable {
+        position: static;
+    }
 
-  .desplegable {
-    width: 100%;
-    text-align: center;
-  }
+    /* Submenú flotante al tocar en móvil */
+    .contenido-desplegable {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 14px;
+        right: 14px;
+        min-width: 0;
+        border-radius: 10px;
+        z-index: 1000;
+    }
 
-  .menu a,
-  .boton-menu {
-    font-size: 20px;
-    width: 100%;
-    text-align: center;
-  }
+    .desplegable.activo .contenido-desplegable {
+        display: block;
+    }
 
-  .contenido-desplegable {
-    display: none;
-    position: static;
-    width: 100%;
-    box-shadow: none;
-    margin-top: 6px;
-    background: #fbdbe6;
-  }
+    .desplegable:hover .contenido-desplegable {
+        display: none;
+    }
 
-  .desplegable.activo .contenido-desplegable {
-    display: block;
-  }
-
-  .desplegable:hover .contenido-desplegable {
-    display: none;
-  }
-
-  .desplegable.activo:hover .contenido-desplegable {
-    display: block;
-  }
+    .desplegable.activo:hover .contenido-desplegable {
+        display: block;
+    }
 }
