@@ -138,6 +138,7 @@
 .hero-imagen{
     width: 50%;
     height: 100%;
+    overflow: hidden;
 }
 
 .hero-imagen img{
@@ -805,6 +806,40 @@ body{
 }
 
 @media (max-width: 768px) {
+    html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+
+    .barra-superior {
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 10px 14px;
+    }
+
+    .logo {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+        line-height: 1.05;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .instagram-link {
+        flex: 0 0 auto;
+        margin: 0;
+        gap: 0;
+    }
+
+    .instagram-link span {
+        display: none;
+    }
+
     .menu-toggle {
         display: inline-flex;
         flex: 0 0 auto;
@@ -839,5 +874,51 @@ body{
 
     .desplegable.abierto .contenido-desplegable {
         display: block;
+    }
+
+    .hero {
+        height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 20px 16px;
+        margin-top: 0;
+    }
+
+    .hero-texto,
+    .hero-imagen {
+        width: 100%;
+        height: auto;
+        padding-left: 0;
+        box-sizing: border-box;
+    }
+
+    .hero-texto h2 {
+        font-size: 30px;
+    }
+
+    .hero-imagen img {
+        height: 240px;
+        border-radius: 14px;
+    }
+
+    .informacion {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 16px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 340px;
+        box-sizing: border-box;
+    }
+
+    .cita-img,
+    .mapa-img {
+        width: 100%;
+        max-width: 220px;
+        height: 200px;
     }
 }
