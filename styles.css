@@ -772,183 +772,72 @@ body{
 }
 .menu-toggle {
     display: none;
-    background: transparent;
-    border: none;
-    font-size: 28px;
-    color: #222;
-    cursor: pointer;
-    padding: 4px 8px;
-}
-
-
-@media (max-width: 768px) {
-  html, body {
-    overflow-x: hidden;
-    max-width: 100%;
-  }
-
-  .barra-superior {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 10px 14px;
-  }
-
-  .logo {
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  .logo h1 {
-    font-size: 20px;
-    line-height: 1.05;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .instagram-link {
-    flex: 0 0  auto;
-    margin: 0;
-    gap: 0;
-  }
-
-  .menu-toggle {
-    display: inline-flex !important;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    flex: 0 0 auto;
+    gap: 5px;
     width: 40px;
     height: 40px;
-    font-size: 24px;
-    line-height: 1;
-    color: #222222;
     background: transparent;
     border: none;
-  }
+    cursor: pointer;
+    padding: 6px;
+}
 
-  .menu {
+.menu-toggle span {
+    display: block;
     width: 100%;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 10px 16px;
-  }
+    height: 2.5px;
+    background-color: #222222;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
 
-  .menu a,
-  .boton-menu {
-    font-size: 18px;
-  }
+.menu-toggle.activa span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
 
-  .contenido-desplegable {
-    position: static;
-    width: 100%;
-    box-shadow: none;
-    margin-top: 6px;
-  }
+.menu-toggle.activa span:nth-child(2) {
+    opacity: 0;
+}
 
-  .hero {
-    height: auto;
-    min-height: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-    padding: 20px 16px;
-    margin-top: 0;
-  }
+.menu-toggle.activa span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
 
-  .hero-texto,
-  .hero-imagen {
-    width: 100%;
-    height: auto;
-    padding-left: 0;
-    box-sizing: border-box;
-  }
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+    }
 
-  .hero-texto h2 {
-    font-size: 30px;
-  }
+    .menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 16px 20px;
+        background-color: #ffffff;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+        z-index: 9998;
+    }
 
-  .hero-imagen img {
-    height: 240px;
-    border-radius: 14px;
-  }
+    .menu.abierto {
+        display: flex;
+    }
 
-  .informacion {
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding: 16px;
-  }
+    .desplegable .contenido-desplegable {
+        display: none;
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        margin-top: 6px;
+    }
 
-  .card {
-    width: 100%;
-    max-width: 360px;
-    box-sizing: border-box;
-  }
-
-  #micro-rings,
-  #tape,
-  #clipin,
-  #keratina,
-  #instalacion,
-  #mantenimiento,
-  #retiro,
-  #encapsulado,
-  #cortes,
-  #lavadoandsecado {
-    flex-direction: column;
-    margin: 20px 16px;
-    padding: 24px 18px;
-  }
-
-  .info-micro,
-  .info-tape,
-  .info-clipin,
-  .info-keratina,
-  .info-instalacion,
-  .info-mantenimiento,
-  .info-retiro,
-  .info-encapsulado,
-  .info-cortes,
-  .info-lavadoysecado {
-    width: 100%;
-  }
-
-  .info-micro h2,
-  .info-tape h2,
-  .info-clipin h2,
-  .info-keratina h2,
-  .info-instalacion h2,
-  .info-mantenimiento h2,
-  .info-retiro h2,
-  .info-encapsulado h2,
-  .info-cortes h2,
-  .info-lavadoysecado h2 {
-    font-size: 36px;
-  }
-
-  .info-micro p,
-  .info-tape p,
-  .info-clipin p,
-  .info-keratina p,
-  .info-instalacion p,
-  .info-mantenimiento p,
-  .info-retiro p,
-  .info-encapsulado p,
-  .info-cortes p,
-  .info-lavadoysecado p {
-    font-size: 19px;
-  }
-
-  #micro-rings img,
-  #tape img,
-  #clipin img,
-  #keratina img {
-    width: 100%;
-    max-width: 320px;
-    height: auto;
-    margin-left: auto;
-  }
+    .desplegable.abierto .contenido-desplegable {
+        display: block;
+    }
 }
