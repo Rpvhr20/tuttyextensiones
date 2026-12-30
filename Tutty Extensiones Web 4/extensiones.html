@@ -1,56 +1,90 @@
-const toggle = document.querySelector('.menu-toggle');
-const menu = document.getElementById('menu-principal');
-const header = document.querySelector('.barra-superior');
-const mobile = window.matchMedia('(max-width: 768px)');
-const buttons = [...document.querySelectorAll('.boton-menu')];
+<!DOCTYPE html>
+<html lang="es">
 
-function closeSubmenus() {
-    buttons.forEach(button => {
-        button.setAttribute('aria-expanded', 'false');
-        document.getElementById(button.getAttribute('aria-controls')).hidden = true;
-    });
-}
-function setMenu(open) {
-    menu.classList.toggle('abierto', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    if (!open) closeSubmenus();
-}
-toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-buttons.forEach(button => button.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') !== 'true';
-    closeSubmenus();
-    button.setAttribute('aria-expanded', String(open));
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
-}));
-menu.addEventListener('click', event => {
-    if (event.target.closest('a')) setMenu(false);
-});
-document.addEventListener('click', event => {
-    if (!header.contains(event.target)) setMenu(false);
-});
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-        const active = buttons.find(button => button.getAttribute('aria-expanded') === 'true');
-        if (active) { closeSubmenus(); active.focus(); }
-        else if (mobile.matches && toggle.getAttribute('aria-expanded') === 'true') {
-            setMenu(false);
-            toggle.focus();
-        }
-    }
-});
-mobile.addEventListener('change', () => setMenu(false));
-let touchStart;
-header.addEventListener('touchstart', event => {
-    if (mobile.matches && event.touches.length === 1) {
-        touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
-    }
-}, { passive: true });
-header.addEventListener('touchend', event => {
-    if (!mobile.matches || !touchStart) return;
-    const dx = event.changedTouches[0].clientX - touchStart.x;
-    const dy = event.changedTouches[0].clientY - touchStart.y;
-    touchStart = null;
-    if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.5) setMenu(dy > 0);
-}, { passive: true });
-header.addEventListener('touchcancel', () => { touchStart = null; });
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="menu.js" defer></script>
+        <title>Tipos de Extensiones</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com"crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap">
+</head>
+
+<body>
+    <header class="barra-superior">
+        <div class="fila-superior">
+            <a class="logo" href="index.html">
+                <img src="imagenes/Logo.jpg" alt="">
+                <span>Tutty Extensiones</span>
+            </a>
+            <a href="https://www.instagram.com/tuttyextensiones?avpt=MTd0Z25sdmh4bnEwZQ==" target="_blank" rel="noopener noreferrer" class="instagram-link">
+                <img src="imagenes/instagramlogo.png" alt="">
+                <span>@tuttyextensiones</span>
+            </a>
+            <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-controls="menu-principal" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <nav class="menu" id="menu-principal" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <div class="desplegable">
+                <button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-tipos">Tipos</button>
+                <div class="contenido-desplegable" id="menu-tipos" hidden>
+                    <a href="extensiones.html#micro-rings">Micro Rings</a>
+                    <a href="extensiones.html#tape">Tape</a>
+                    <a href="extensiones.html#clipin">Clip-In</a>
+                    <a href="extensiones.html#keratina">Keratina</a>
+                </div>
+            </div>
+            <div class="desplegable">
+                <button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-servicios">Servicios</button>
+                <div class="contenido-desplegable" id="menu-servicios" hidden>
+                    <a href="servicios.html#instalacion">Instalación</a>
+                    <a href="servicios.html#mantenimiento">Mantenimiento</a>
+                    <a href="servicios.html#retiro">Retiro</a>
+                    <a href="servicios.html#encapsulado">Encapsulado</a>
+                    <a href="servicios.html#cortes">Cortes</a>
+                    <a href="servicios.html#lavadoandsecado">Lavado y secado</a>
+                </div>
+            </div>
+            <a href="trabajos.html">Resultados</a>
+        </nav>
+    </header>
+
+    <section id="micro-rings">
+            <div class="info-micro">
+                <h2>Micro Rings</h2>
+            <p>Las extensiones Micro Rings se aplican mediante pequeñas anillos que sujetan el cabello sin calor ni pegamento. Son una opción segura, natural y duradera para añadir largo y volumen al instante.</p>
+            </div>
+            <img src="imagenes/fototrabajo8closeup.jpeg" alt="micro-rings">
+        </section>
+
+        <section id="tape">
+            <div class="info-tape">
+                <h2>Tape</h2>
+            <p>Las extensiones Tape utilizan cintas adhesivas ultrafinas para unir las extensiones al cabello natural. Son cómodas, discretas y perfectas para añadir volumen y longitud con un resultado natural.</p>
+            </div>
+            <img src="imagenes/tape.jpeg" alt="tape">
+        </section>
+
+        <section id="clipin">
+            <div class="info-clipin">
+            <h2>Clip-In</h2>
+            <p>Las extensiones Clip-In se sujetan con clips discretos que permiten colocarlas y retirarlas fácilmente. Son ideales para añadir volumen y longitud al instante, ofreciendo un cambio de look rápido, cómodo y natural.</p>
+            </div>
+            <img src="imagenes/clipin.png" alt="Clip-In">
+        </section>
+
+        <section id="keratina">
+            <div class="info-keratina">
+            <h2>Keratina</h2>
+            <p>Las extensiones de Keratina se adhieren al cabello mediante un sistema de queratina profesional que ofrece una fijación segura y duradera. Son una excelente opción para conseguir volumen y longitud con un acabado natural y elegante.</p>
+            </div>
+            <img src="imagenes/keratina.jpeg" alt="keratina">
+        </section>
+
+</body>
+
+</html>
