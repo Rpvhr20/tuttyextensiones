@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutty Extensiones</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap">
+    </head>
+
+<body>
+    <header class="barra-superior">
+        <div class="fila-superior">
+            <a class="logo" href="index.html">
+                <img src="imagenes/Logo.jpg" alt="">
+                <span>Tutty Extensiones</span>
+            </a>
+            <a href="https://www.instagram.com/tuttyextensiones?avpt=MTd0Z25sdmh4bnEwZQ==" target="_blank" rel="noopener noreferrer" class="instagram-link">
+                <img src="imagenes/instagramlogo.png" alt="">
+                <span>@tuttyextensiones</span>
+            </a>
+            <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-controls="menu-principal" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <nav class="menu" id="menu-principal" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <div class="desplegable">
+                <button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-tipos">Tipos</button>
+                <div class="contenido-desplegable" id="menu-tipos" hidden>
+                    <a href="extensiones.html#micro-rings">Micro Rings</a>
+                    <a href="extensiones.html#tape">Tape</a>
+                    <a href="extensiones.html#clipin">Clip-In</a>
+                    <a href="extensiones.html#keratina">Keratina</a>
+                </div>
+            </div>
+            <div class="desplegable">
+                <button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-servicios">Servicios</button>
+                <div class="contenido-desplegable" id="menu-servicios" hidden>
+                    <a href="servicios.html#instalacion">Instalación</a>
+                    <a href="servicios.html#mantenimiento">Mantenimiento</a>
+                    <a href="servicios.html#retiro">Retiro</a>
+                    <a href="servicios.html#encapsulado">Encapsulado</a>
+                    <a href="servicios.html#cortes">Cortes</a>
+                    <a href="servicios.html#lavadoandsecado">Lavado y secado</a>
+                </div>
+            </div>
+            <a href="trabajos.html">Resultados</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-texto">
+            <h2 id="hero-titulo">Extensiones de Calidad Premium</h2>
+            <p id="hero-texto">Transforma tu look con extensiones de alta calidad.</p>
+            <a href="extensiones.html" class="boton" id="hero-boton">Ver</a>
+        </div>
+
+        <div class="hero-imagen">
+            <img id="slider" src="imagenes/portada_slide1.jpeg" alt="Extensiones">
+        </div>
+
+    </section>
+
+    <section class="informacion">
+        <div class="card agenda-principal">
+            <img src="imagenes/WhatsApp.logo.webp" alt="Agenda tu cita" class="cita-img">
+            <a href="https://wa.me/14077150856" class="boton">Reserva tu Cita</a>
+        </div>
+
+        <div class="card ubicacion-principal">
+            <img src="imagenes/Mapa.jpeg" alt="Ubicación" class="mapa-img">
+            <a href="https://maps.apple.com/place?address=742%20Wyman%20Ct,%20Orlando,%20FL%20%2032809,%20Estados%20Unidos&coordinate=28.453798,-81.387257&name=742%20Wyman%20Ct&map=h" class="boton">Ver ubicación</a>
+        </div>
+
+    </section>
+
+
+    <script>
+
+    const slides = [
+
+    {
+        imagen: "imagenes/portada_slide1.jpeg", 
+        titulo: "Extensiones de Calidad Premium",
+        texto: "Transforma tu look con extensiones de alta calidad.",
+        link: "extensiones.html"
+    },
+
+    {
+        imagen: "imagenes/portada_slide2.jpeg",
+        titulo: "Reserva tu cita",
+        texto: "Lista para un cambio? reserve su proxima cita",
+        link: "https://wa.me/14077150856"
+    },
+
+    ];
+
+    let indice = 0;
+
+    function cambiarSlide(){
+
+        const img = document.getElementById("slider");
+        const titulo = document.getElementById("hero-titulo")
+        const texto = document.getElementById("hero-texto");
+        const boton = document.getElementById("hero-boton");
+
+        img.style.opacity = "0";
+
+        titulo.style.opacity = "0";
+        titulo.style.transform = "translateY(20px)";
+
+        texto.style.opacity = "0";
+        texto.style.transform = "translateY(20px)";
+
+        boton.style.opacity = "0";
+        boton.style.transform = "translateY(20px)";
+
+        setTimeout(() => {
+
+            indice++
+
+            if(indice >= slides.length){
+
+                indice = 0;
+
+            }
+
+            img.src = slides[indice].imagen;
+
+            titulo.textContent = slides[indice].titulo;
+
+            texto.textContent = slides[indice].texto;
+
+            boton.href = slides[indice].link;
+
+            img.style.opacity = "1";
+            img.style.transform = "scale(1)";
+
+            titulo.style.opacity = "1";
+            titulo.style.transform = "translateY(0)";
+
+            texto.style.opacity = "1";
+            texto.style.transform = "translateY(0)"
+
+            boton.style.opacity = "1";
+            boton.style.transform = "translateY(0)";
+
+        
+        }, 800);
+
+        img.style.transform = "scale(1.05)";
+    }
+
+        setInterval(cambiarSlide, 5000);
+
+    </script>
+    <script>
+    (() => {
+        const toggle = document.querySelector('.menu-toggle');
+        const menu = document.getElementById('menu-principal');
+        const header = document.querySelector('.barra-superior');
+        const mobile = window.matchMedia('(max-width: 768px)');
+        const buttons = [...document.querySelectorAll('.boton-menu')];
+        
+        function closeSubmenus() {
+            buttons.forEach(button => {
+                button.setAttribute('aria-expanded', 'false');
+                document.getElementById(button.getAttribute('aria-controls')).hidden = true;
+            });
+        }
+        function setMenu(open) {
+            menu.classList.toggle('abierto', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+            if (!open) closeSubmenus();
+        }
+        toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+        buttons.forEach(button => button.addEventListener('click', () => {
+            const open = button.getAttribute('aria-expanded') !== 'true';
+            closeSubmenus();
+            button.setAttribute('aria-expanded', String(open));
+            document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+        }));
+        menu.addEventListener('click', event => {
+            if (event.target.closest('a')) setMenu(false);
+        });
+        document.addEventListener('click', event => {
+            if (!header.contains(event.target)) setMenu(false);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                const active = buttons.find(button => button.getAttribute('aria-expanded') === 'true');
+                if (active) { closeSubmenus(); active.focus(); }
+                else if (mobile.matches && toggle.getAttribute('aria-expanded') === 'true') {
+                    setMenu(false);
+                    toggle.focus();
+                }
+            }
+        });
+        mobile.addEventListener('change', () => setMenu(false));
+        let touchStart;
+        header.addEventListener('touchstart', event => {
+            if (mobile.matches && event.touches.length === 1) {
+                touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+            }
+        }, { passive: true });
+        header.addEventListener('touchend', event => {
+            if (!mobile.matches || !touchStart) return;
+            const dx = event.changedTouches[0].clientX - touchStart.x;
+            const dy = event.changedTouches[0].clientY - touchStart.y;
+            touchStart = null;
+            if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.5) setMenu(dy > 0);
+        }, { passive: true });
+        header.addEventListener('touchcancel', () => { touchStart = null; });
+    })();
+    </script>
+</body>
+</html>
